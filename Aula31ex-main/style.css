@@ -1,0 +1,458 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --cor-fundo: #F4F5F7;
+    --cor-cartao: #FFFFFF;
+    --cor-fundo-imagem: #F8F9FA;
+    --texto-principal: #111315;
+    --texto-secundario: #6F767E;
+    --cor-destaque: #111315;
+    --cor-destaque-hover: #2A85FF;
+    --borda-suave: #EFEFEF;
+    --sombra-leve: 0 12px 32px rgba(17, 19, 21, 0.04);
+    --sombra-hover: 0 20px 40px rgba(17, 19, 21, 0.09);
+    --arredondado-grande: 28px;
+    --arredondado-medio: 18px;
+    --arredondado-pilula: 999px;
+}
+
+/* =========================================================
+   1. BASE MOBILE-FIRST (A partir de 380px)
+   Tudo fora de @media define o comportamento base no celular
+   ========================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--cor-fundo);
+    color: var(--texto-principal);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+}
+
+/* Barra de Navegação (Mobile) */
+.barra-navegacao {
+    width: 94%;
+    max-width: 1200px;
+    min-height: 58px;
+    margin: 14px auto 0;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 10px 16px;
+    border-radius: 24px;
+    box-shadow: var(--sombra-leve);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    top: 10px;
+    z-index: 100;
+}
+
+.marca-loja {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--texto-principal);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.marca-loja span {
+    background: var(--texto-principal);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: var(--arredondado-pilula);
+    letter-spacing: 0.04em;
+}
+
+.links-navegacao a {
+    width: 100%;
+    text-decoration: none;
+    color: var(--texto-secundario);
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 9px 16px;
+    border-radius: var(--arredondado-pilula);
+    transition: all 0.25s ease;
+}
+
+.links-navegacao a:hover,
+.links-navegacao a.ativo {
+    color: var(--texto-principal);
+    background: var(--cor-fundo);
+}
+
+.links-navegacao a.botao-menu-destaque {
+    background: var(--texto-principal);
+    color: #FFFFFF;
+}
+
+.links-navegacao a.botao-menu-destaque:hover {
+    background: var(--cor-destaque-hover);
+    color: #FFFFFF;
+}
+
+/* Conteúdo Principal e Banner (Mobile) */
+.conteudo-principal {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 60vh;
+    margin: 24px auto;
+    padding-left: 4%;
+    padding-right: 4%;
+}
+
+.banner-destaque {
+    width: 100%;
+    min-height: 220px;
+    background: var(--cor-cartao);
+    border-radius: 22px;
+    padding: 24px 20px;
+    box-shadow: var(--sombra-leve);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.etiqueta-destaque {
+    background: #EEF6FF;
+    color: #2A85FF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: var(--arredondado-pilula);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.banner-destaque h1 {
+    width: 100%;
+    max-width: 720px;
+    font-size: 1.75rem;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.banner-destaque p {
+    width: 100%;
+    max-width: 680px;
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+}
+
+/* Cards de Produto (Mobile) */
+.cartao-produto {
+    width: 100%;
+    min-height: 410px;
+    background: var(--cor-cartao);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--sombra-leve);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.cartao-produto:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sombra-hover);
+    border-color: var(--borda-suave);
+}
+
+.caixa-imagem-produto {
+    width: 100%;
+    height: 190px;
+    min-height: 170px;
+    max-height: 240px;
+    background: var(--cor-fundo-imagem);
+    border-radius: var(--arredondado-medio);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.selo-produto {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #FFFFFF;
+    color: var(--texto-principal);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--arredondado-pilula);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.caixa-imagem-produto img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 155px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform 0.35s ease;
+}
+
+.cartao-produto:hover .caixa-imagem-produto img {
+    transform: scale(1.06);
+}
+
+.info-produto h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+.descricao-produto {
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+.rodape-produto {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--borda-suave);
+    gap: 10px;
+}
+
+.texto-preco {
+    font-size: 0.75rem;
+    color: var(--texto-secundario);
+    font-weight: 600;
+    text-transform: uppercase;
+    display: block;
+}
+
+.valor-preco {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--texto-principal);
+}
+
+/* Botões, Formulários e Telas de Acesso (Mobile) */
+.botao-principal {
+    background: var(--cor-destaque);
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 18px;
+    border-radius: var(--arredondado-pilula);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.botao-principal:hover {
+    background: var(--cor-destaque-hover);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.botao-largura-total {
+    width: 100%;
+    padding: 13px;
+    font-size: 0.98rem;
+}
+
+.area-acesso {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cartao-acesso {
+    width: 100%;
+    max-width: 480px;
+    min-height: 320px;
+    background: var(--cor-cartao);
+    border-radius: 22px;
+    padding: 24px 18px;
+    box-shadow: var(--sombra-leve);
+}
+
+.cartao-largo {
+    width: 100%;
+    max-width: 780px;
+}
+
+.caixa-imagem-recuperacao img {
+    width: 100%;
+    max-width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+}
+
+.form-control {
+    width: 100%;
+    border-radius: 12px;
+    padding: 10px 14px;
+    border-color: #E2E6EC;
+}
+
+.form-control:focus {
+    border-color: var(--cor-destaque-hover);
+    box-shadow: 0 0 0 0.2rem rgba(42, 133, 255, 0.15);
+}
+
+.links-acesso a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.links-acesso a:hover {
+    color: var(--cor-destaque-hover);
+}
+
+/* Rodapé (Mobile) */
+.rodape-site {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 64px;
+    padding: 20px 4% 28px;
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* =========================================================
+   2. BREAKPOINT SM (A partir de 576px)
+   ========================================================= */
+@media (min-width: 576px) {
+    .conteudo-principal {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .cartao-acesso {
+        padding: 32px 28px;
+        border-radius: var(--arredondado-grande);
+    }
+
+    .rodape-site {
+        padding: 24px 24px 32px;
+        text-align: left;
+    }
+}
+
+/* =========================================================
+   3. BREAKPOINT MD / TABLET (A partir de 768px)
+   ========================================================= */
+@media (min-width: 768px) {
+    .barra-navegacao {
+        width: 92%;
+        margin: 20px auto 0;
+        padding: 12px 24px;
+        border-radius: var(--arredondado-pilula);
+        top: 16px;
+    }
+
+    .marca-loja {
+        font-size: 1.25rem;
+    }
+
+    .conteudo-principal {
+        margin: 32px auto;
+    }
+
+    .banner-destaque {
+        border-radius: var(--arredondado-grande);
+        padding: 36px 32px;
+    }
+
+    .banner-destaque h1 {
+        font-size: 2.3rem;
+    }
+
+    .cartao-produto {
+        border-radius: var(--arredondado-grande);
+        padding: 24px;
+    }
+
+    .caixa-imagem-produto {
+        height: 220px;
+    }
+
+    .cartao-acesso {
+        padding: 40px 36px;
+    }
+}
+
+/* =========================================================
+   4. BREAKPOINT LG / DESKTOP (A partir de 992px)
+   ========================================================= */
+@media (min-width: 992px) {
+    .barra-navegacao {
+        margin: 24px auto 0;
+        padding: 14px 28px;
+        top: 20px;
+    }
+
+    .marca-loja {
+        font-size: 1.35rem;
+        gap: 8px;
+    }
+
+    .marca-loja span {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+
+    .links-navegacao a {
+        width: auto;
+        padding: 9px 18px;
+    }
+
+    .conteudo-principal {
+        margin: 36px auto;
+    }
+
+    .banner-destaque {
+        padding: 48px 40px;
+        gap: 18px;
+    }
+
+    .banner-destaque h1 {
+        font-size: 3rem;
+    }
+
+    .banner-destaque p {
+        font-size: 1.05rem;
+    }
+
+    .caixa-imagem-produto {
+        height: 230px;
+    }
+
+    .valor-preco {
+        font-size: 1.3rem;
+    }
+}
+
+/* =========================================================
+   5. BREAKPOINT XL / TELAS LARGAS (A partir de 1200px)
+   ========================================================= */
+@media (min-width: 1200px) {
+    .banner-destaque h1 {
+        font-size: 3.2rem;
+    }
+}

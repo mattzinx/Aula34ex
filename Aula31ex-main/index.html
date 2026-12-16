@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LZ: Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg barra-navegacao sticky-top">
+        <div class="container-fluid px-0">
+            <a href="../index.html" class="navbar-brand marca-loja m-0">
+                Level Zero <span>LZ STORE</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav"
+                aria-controls="menuNav" aria-expanded="false" aria-label="Alternar navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end mt-3 mt-lg-0" id="menuNav">
+                <div class="links-navegacao d-flex flex-column flex-lg-row align-items-lg-center gap-2">
+                    <a href="../index.html">Home</a>
+                    <a href="./login.html" class="ativo">Login</a>
+                    <a href="../cadastro/cadastro.html" class="botao-menu-destaque">Cadastrar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container conteudo-principal area-acesso flex-grow-1">
+        <main class="cartao-acesso w-100">
+            <div class="cabecalho-acesso text-center mb-4">
+                <h1 class="fw-bolder">Bem-vindo de volta</h1>
+                <p class="text-secondary m-0">Acesse sua conta Level Zero para acompanhar seus pedidos.</p>
+            </div>
+
+            <form id="form-login">
+                <div class="mb-3">
+                    <label for="inputLogin" class="form-label fw-semibold">E-mail</label>
+                    <input id="inputLogin" type="email" class="form-control form-control-lg" required maxlength="200"
+                        placeholder="seuemail@exemplo.com">
+                </div>
+
+                <div class="mb-4">
+                    <label for="inputSenha" class="form-label fw-semibold">Senha</label>
+                    <input id="inputSenha" type="password" class="form-control form-control-lg" required maxlength="200"
+                        placeholder="••••••••">
+                </div>
+
+                <button type="submit" class="btn botao-principal botao-largura-total">Concluído</button>
+            </form>
+
+            <div class="links-acesso d-flex justify-content-between flex-wrap gap-2 mt-4 pt-3 border-top">
+                <a href="../esquecisenha/esqueci-senha.html">Esqueci minha senha!</a>
+                <a href="../cadastro/cadastro.html">Criar conta</a>
+            </div>
+        </main>
+    </div>
+
+    <footer
+        class="container rodape-site d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <span><strong>Level Zero</strong> — Loja Oficial de Consoles</span>
+        <span>© Copyright 2026 Level Zero</span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./login.js"></script>
+</body>
+
+</html>
